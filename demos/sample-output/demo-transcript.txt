@@ -1,0 +1,131 @@
+======================================================================
+  ERPilot demo  —  Lumina Supply Co (on ERPNext)
+  Engine: MockEngine (deterministic, zero API keys)
+  Data  : MockERPClient (bundled sample dataset, as of 2026-12-11)
+======================================================================
+
+  Ask ERPilot anything about your ERP data. Read-only by default.
+
+  Q: What are my overdue receivables right now?
+     Overdue receivables: $35,680.00 across 6 invoice(s).
+
+       Invoice        Customer                Outstanding  Due         Days overdue
+       -------------  ----------------------  -----------  ----------  ------------
+       INV-2026-0004  Bluejay Interiors       $15,600.00   2026-09-09  93          
+       INV-2026-0001  Harbourline Cafe Group  $4,200.00    2026-10-15  57          
+       INV-2026-0009  Meridian Pharmacy       $1,980.00    2026-10-28  44          
+       INV-2026-0002  Northwind Traders       $8,800.00    2026-10-31  41          
+       INV-2026-0007  Harbourline Cafe Group  $2,650.00    2026-11-19  22          
+       INV-2026-0005  Orchard Grocers         $2,450.00    2026-12-01  10          
+
+  Q: Who are my top 5 customers by revenue?
+     Top 5 customers by billed revenue:
+
+       #  Customer                Revenue     Invoices
+       -  ----------------------  ----------  --------
+       1  Bluejay Interiors       $15,600.00  1       
+       2  Northwind Traders       $12,900.00  2       
+       3  Harbourline Cafe Group  $9,500.00   2       
+       4  Vertex Manufacturing    $9,200.00   1       
+       5  Coastal Logistics       $6,700.00   1       
+
+  Q: Which SKUs are running low on stock?
+     5 SKU(s) are at or below their reorder level:
+
+       SKU      Item                       On hand  Reorder level  Shortfall
+       -------  -------------------------  -------  -------------  ---------
+       SKU-103  Reusable Steel Tumbler     5        25             20       
+       SKU-102  Single-Origin Beans 1kg    15       30             15       
+       SKU-106  Espresso Tamper 58mm       2        15             13       
+       SKU-100  Ceramic Pour-Over Dripper  8        20             12       
+       SKU-109  Knock Box Deluxe           18       20             2        
+
+  Q: What inventory is slow-moving?
+     2 SKU(s) have had no sales in the last 90 days but still hold stock:
+
+       SKU      Item                       On hand  Tied-up cost
+       -------  -------------------------  -------  ------------
+       SKU-100  Ceramic Pour-Over Dripper  8        $76.00      
+       SKU-106  Espresso Tamper 58mm       2        $22.00      
+
+  Q: How are sales this month?
+     Invoiced sales in December 2026: $10,800.00 across 2 invoice(s).
+
+       Invoice        Customer           Posted      Amount   
+       -------------  -----------------  ----------  ---------
+       INV-2026-0010  Northwind Traders  2026-12-01  $4,100.00
+       INV-2026-0008  Coastal Logistics  2026-12-05  $6,700.00
+
+======================================================================
+  Anomaly scan
+======================================================================
+
+     Found 14 anomaly flag(s): 4 high, 8 medium, 2 low.
+
+       Severity  Area          Finding                                                                                                 
+       --------  ------------  --------------------------------------------------------------------------------------------------------
+       HIGH      margin        SKU-106 (Espresso Tamper 58mm) sells below cost: price $9.50 vs cost $11.00 (-15.8% margin).            
+       HIGH      receivables   INV-2026-0004 (Bluejay Interiors) is 93 days overdue — $15,600.00 outstanding.                          
+       HIGH      stock         SKU-103 (Reusable Steel Tumbler) is low: 5 on hand vs reorder level 25.                                 
+       HIGH      stock         SKU-106 (Espresso Tamper 58mm) is low: 2 on hand vs reorder level 15.                                   
+       MEDIUM    data_quality  Invoice number INV-2026-0009 appears 2 times — likely a duplicate entry; review before it double-counts.
+       MEDIUM    margin        SKU-105 (Paper Filters (100pk)) has a thin margin of 12.5% (below 15%).                                 
+       MEDIUM    receivables   INV-2026-0001 (Harbourline Cafe Group) is 57 days overdue — $4,200.00 outstanding.                      
+       MEDIUM    receivables   INV-2026-0009 (Meridian Pharmacy) is 44 days overdue — $1,980.00 outstanding.                           
+       MEDIUM    receivables   INV-2026-0002 (Northwind Traders) is 41 days overdue — $8,800.00 outstanding.                           
+       MEDIUM    stock         SKU-102 (Single-Origin Beans 1kg) is low: 15 on hand vs reorder level 30.                               
+       MEDIUM    stock         SKU-100 (Ceramic Pour-Over Dripper) is low: 8 on hand vs reorder level 20.                              
+       MEDIUM    stock         SKU-109 (Knock Box Deluxe) is low: 18 on hand vs reorder level 20.                                      
+       LOW       receivables   INV-2026-0007 (Harbourline Cafe Group) is 22 days overdue — $2,650.00 outstanding.                      
+       LOW       receivables   INV-2026-0005 (Orchard Grocers) is 10 days overdue — $2,450.00 outstanding.                             
+
+======================================================================
+  Drafted document — payment reminder (oldest unpaid invoice)
+======================================================================
+
+     Drafted a payment reminder for INV-2026-0004 (Bluejay Interiors, $15,600.00, 93 days overdue):
+
+       To      : pay@bluejay.example
+       Subject : Payment reminder: invoice INV-2026-0004 ($15,600.00, 93 days overdue)
+       ----------------------------------------------------------
+       Dear Bluejay Interiors,
+       
+       We hope you're well. Our records show invoice INV-2026-0004 for $15,600.00, due on 2026-09-09, is now 93 days past due.
+       
+       Could you let us know the expected payment date, or reply if this has already been settled so we can reconcile our records? If there's any issue with the invoice, we're happy to help sort it out.
+       
+       Thank you for your business.
+       
+       Kind regards,
+       Accounts Receivable
+       Lumina Supply Co
+
+======================================================================
+  Record extraction — plain-text order email -> proposed Sales Order
+======================================================================
+
+  Incoming email:
+     | From: Harbourline Cafe Group
+     | Hi team, could we please get our usual top-up:
+     |   12 x Cold Brew Concentrate 1L
+     |   6 Single-Origin Beans 1kg
+     |   2 x Espresso Tamper 58mm
+     |   10 Paper Filters (100pk)
+     | Thanks!
+
+       Proposed Sales Order (NOT created — review first)
+       ------------------------------------------------
+       Customer : Harbourline Cafe Group
+       Items    :
+          12 x SKU-101  Cold Brew Concentrate 1L     @    $11.00  =    $132.00
+           6 x SKU-102  Single-Origin Beans 1kg      @    $42.00  =    $252.00
+           2 x SKU-106  Espresso Tamper 58mm         @     $9.50  =     $19.00
+          10 x SKU-105  Paper Filters (100pk)        @     $2.40  =     $24.00
+       ------------------------------------------------
+       Total    : $427.00
+
+       (Read-only: this is a PROPOSAL. Nothing was written to the ERP.)
+
+======================================================================
+  ERPilot by DMAI — the AI studio at DM WebSoft.  https://www.dmwebsoft.com
+======================================================================

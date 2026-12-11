@@ -1,0 +1,43 @@
+{
+  "would_create": {
+    "doctype": "Sales Order (proposed)",
+    "customer_id": "CUST-001",
+    "customer_name": "Harbourline Cafe Group",
+    "items": [
+      {
+        "sku": "SKU-101",
+        "name": "Cold Brew Concentrate 1L",
+        "qty": 12,
+        "rate": 11.0,
+        "amount": 132.0
+      },
+      {
+        "sku": "SKU-102",
+        "name": "Single-Origin Beans 1kg",
+        "qty": 6,
+        "rate": 42.0,
+        "amount": 252.0
+      },
+      {
+        "sku": "SKU-106",
+        "name": "Espresso Tamper 58mm",
+        "qty": 2,
+        "rate": 9.5,
+        "amount": 19.0
+      },
+      {
+        "sku": "SKU-105",
+        "name": "Paper Filters (100pk)",
+        "qty": 10,
+        "rate": 2.4,
+        "amount": 24.0
+      }
+    ],
+    "total": 427.0,
+    "warnings": [],
+    "write": "NOT written \u2014 proposal only (read-only by default)."
+  },
+  "write_enabled": false,
+  "performed": false,
+  "note": "Write-back is disabled. ERPilot is read-only by default. Set write_enabled=true and confirm to enable the (stubbed) create path; production write-back-with-approvals is not part of this public reference."
+}

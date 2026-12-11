@@ -1,0 +1,18 @@
+{
+  "company_name": "Lumina Supply Co",
+  "currency": "USD",
+  "currency_symbol": "$",
+
+  "erp_base_url": "",
+  "erp_api_key": "",
+  "erp_api_secret": "",
+
+  "reorder_target_multiple": 2,
+  "overdue_grace_days": 0,
+  "unpaid_threshold_days": 30,
+  "slow_moving_days": 90,
+  "low_margin_pct": 15.0,
+  "top_customers_limit": 5,
+
+  "write_enabled": false
+}
