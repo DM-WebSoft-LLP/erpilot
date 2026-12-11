@@ -1,0 +1,102 @@
+{
+  "summary": {
+    "total": 14,
+    "by_severity": {
+      "high": 4,
+      "medium": 8,
+      "low": 2
+    },
+    "by_category": {
+      "margin": 2,
+      "receivables": 6,
+      "stock": 5,
+      "data_quality": 1
+    }
+  },
+  "flags": [
+    {
+      "severity": "high",
+      "category": "margin",
+      "message": "SKU-106 (Espresso Tamper 58mm) sells below cost: price $9.50 vs cost $11.00 (-15.8% margin).",
+      "ref": "SKU-106"
+    },
+    {
+      "severity": "high",
+      "category": "receivables",
+      "message": "INV-2026-0004 (Bluejay Interiors) is 93 days overdue \u2014 $15,600.00 outstanding.",
+      "ref": "INV-2026-0004"
+    },
+    {
+      "severity": "high",
+      "category": "stock",
+      "message": "SKU-103 (Reusable Steel Tumbler) is low: 5 on hand vs reorder level 25.",
+      "ref": "SKU-103"
+    },
+    {
+      "severity": "high",
+      "category": "stock",
+      "message": "SKU-106 (Espresso Tamper 58mm) is low: 2 on hand vs reorder level 15.",
+      "ref": "SKU-106"
+    },
+    {
+      "severity": "medium",
+      "category": "data_quality",
+      "message": "Invoice number INV-2026-0009 appears 2 times \u2014 likely a duplicate entry; review before it double-counts.",
+      "ref": "INV-2026-0009"
+    },
+    {
+      "severity": "medium",
+      "category": "margin",
+      "message": "SKU-105 (Paper Filters (100pk)) has a thin margin of 12.5% (below 15%).",
+      "ref": "SKU-105"
+    },
+    {
+      "severity": "medium",
+      "category": "receivables",
+      "message": "INV-2026-0001 (Harbourline Cafe Group) is 57 days overdue \u2014 $4,200.00 outstanding.",
+      "ref": "INV-2026-0001"
+    },
+    {
+      "severity": "medium",
+      "category": "receivables",
+      "message": "INV-2026-0009 (Meridian Pharmacy) is 44 days overdue \u2014 $1,980.00 outstanding.",
+      "ref": "INV-2026-0009"
+    },
+    {
+      "severity": "medium",
+      "category": "receivables",
+      "message": "INV-2026-0002 (Northwind Traders) is 41 days overdue \u2014 $8,800.00 outstanding.",
+      "ref": "INV-2026-0002"
+    },
+    {
+      "severity": "medium",
+      "category": "stock",
+      "message": "SKU-102 (Single-Origin Beans 1kg) is low: 15 on hand vs reorder level 30.",
+      "ref": "SKU-102"
+    },
+    {
+      "severity": "medium",
+      "category": "stock",
+      "message": "SKU-100 (Ceramic Pour-Over Dripper) is low: 8 on hand vs reorder level 20.",
+      "ref": "SKU-100"
+    },
+    {
+      "severity": "medium",
+      "category": "stock",
+      "message": "SKU-109 (Knock Box Deluxe) is low: 18 on hand vs reorder level 20.",
+      "ref": "SKU-109"
+    },
+    {
+      "severity": "low",
+      "category": "receivables",
+      "message": "INV-2026-0007 (Harbourline Cafe Group) is 22 days overdue \u2014 $2,650.00 outstanding.",
+      "ref": "INV-2026-0007"
+    },
+    {
+      "severity": "low",
+      "category": "receivables",
+      "message": "INV-2026-0005 (Orchard Grocers) is 10 days overdue \u2014 $2,450.00 outstanding.",
+      "ref": "INV-2026-0005"
+    }
+  ]
+}
